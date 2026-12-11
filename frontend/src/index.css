@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+:focus-visible { outline: 2px solid #2fc4b2; outline-offset: 2px; }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #263249; border-radius: 8px; }
+
+@layer components {
+  .card { @apply rounded-lg border border-line bg-panel; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-accent text-base hover:bg-[#45d8c6]; }
+  .btn-ghost { @apply btn border border-line text-ink hover:bg-raised; }
+  .btn-danger { @apply btn border border-bad/50 text-bad hover:bg-bad/10; }
+  .input { @apply w-full rounded-md border border-line bg-base px-3 py-2 text-sm text-ink placeholder:text-mute focus:border-accent focus:outline-none; }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .hint { @apply mt-1 text-xs text-mute; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
